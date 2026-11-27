@@ -1,0 +1,11 @@
+vllm
+torch
+transformers
+peft
+openai
+httpx
+numpy
+pandas
+matplotlib
+pillow
+pytest

@@ -1,0 +1,20 @@
+# local-only planning notes
+ROADMAP.md
+docs/调研索引.md
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# outputs
+checkpoints/
+data/teacher/*
+!data/teacher/.gitkeep
+data/profiles/*
+!data/profiles/.gitkeep
+*.safetensors
+wandb/
+.DS_Store
+.pytest_cache/

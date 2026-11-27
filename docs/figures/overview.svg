@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#ffffff"/>
+
+  <!-- 列标题 -->
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#3e8e5a">① 实时环境</text>
+  <text x="360" y="40" font-size="13" font-weight="600" fill="#4c6fbf">策略（vLLM 推理）</text>
+  <text x="700" y="40" font-size="13" font-weight="600" fill="#c77a2e">② 训练 · ④ Rollout</text>
+  <text x="30" y="250" font-size="13" font-weight="600" fill="#8a5cb8">③ 推理服务</text>
+
+  <!-- 环境 -->
+  <rect x="30" y="52" width="240" height="140" rx="10" fill="#eef8f1" stroke="#3e8e5a"/>
+  <text x="150" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Freeway / Snake</text>
+  <text x="150" y="108" text-anchor="middle" font-size="12" fill="#555">世界不等模型：每回合 step_ms</text>
+  <text x="150" y="130" text-anchor="middle" font-size="12" fill="#555">回答晚了 → 错过的回合执行默认动作</text>
+  <text x="150" y="152" text-anchor="middle" font-size="12" fill="#555">耗时由时钟换算</text>
+  <text x="150" y="174" text-anchor="middle" font-size="11" fill="#888">Token / Wall / Table 三种时钟</text>
+
+  <!-- 策略 -->
+  <rect x="380" y="52" width="250" height="140" rx="10" fill="#eef4ff" stroke="#4c6fbf"/>
+  <text x="505" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Qwen3-1.7B</text>
+  <text x="505" y="108" text-anchor="middle" font-size="12" fill="#555">每一步先选思考档位 0 / 256 / 1024</text>
+  <text x="505" y="130" text-anchor="middle" font-size="12" fill="#555">在档位内想完，再出动作</text>
+  <text x="505" y="152" text-anchor="middle" font-size="12" fill="#555">超出档位：截断并强制出动作</text>
+  <text x="505" y="174" text-anchor="middle" font-size="11" fill="#888">LoRA 热加载</text>
+
+  <!-- 环境 <-> 策略 -->
+  <line x1="272" y1="105" x2="376" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="324" y="80" text-anchor="middle" font-size="11" fill="#333">状态 + 剩余时间</text>
+  <text x="324" y="95" text-anchor="middle" font-size="11" fill="#333">+ 每 token 毫秒数</text>
+  <line x1="378" y1="150" x2="274" y2="150" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="324" y="168" text-anchor="middle" font-size="11" fill="#333">动作</text>
+  <text x="324" y="182" text-anchor="middle" font-size="11" fill="#333">+ 生成 token 数</text>
+
+  <!-- 输出格式 -->
+  <rect x="290" y="205" width="360" height="30" rx="6" fill="#fafafa" stroke="#ccc"/>
+  <text x="300" y="224" font-size="11" textLength="340" lengthAdjust="spacingAndGlyphs" font-family="Menlo, Consolas, monospace" fill="#333">&lt;budget&gt;256&lt;/budget&gt;&lt;think&gt;…&lt;/think&gt;&lt;action&gt;U&lt;/action&gt;</text>
+
+  <!-- 训练列 -->
+  <g fill="#fff6ec" stroke="#c77a2e">
+    <rect x="700" y="52" width="230" height="62" rx="8"/>
+    <rect x="700" y="150" width="230" height="62" rx="8"/>
+    <rect x="700" y="248" width="230" height="80" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="815" y="77" font-size="14">教师对局</text>
+    <text x="815" y="98" font-size="11" fill="#555">Qwen3-8B 玩游戏，留下高分局</text>
+    <text x="815" y="175" font-size="14">SFT 冷启动</text>
+    <text x="815" y="196" font-size="11" fill="#555">LoRA，训完合并进底座</text>
+    <text x="815" y="273" font-size="14">GRPO</text>
+    <text x="815" y="294" font-size="11" fill="#555">同种子分组 · 减组均值 · KL</text>
+    <text x="815" y="314" font-size="11" fill="#555">异步 rollout，限制数据落后版本数</text>
+  </g>
+  <line x1="815" y1="114" x2="815" y2="146" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="815" y1="212" x2="815" y2="244" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- GRPO -> 策略：LoRA -->
+  <path d="M700,300 L665,300 L665,160 L634,160" fill="none" stroke="#c77a2e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="660" y="256" text-anchor="end" font-size="11" fill="#c77a2e">新 LoRA</text>
+  <!-- 策略 -> GRPO：轨迹 -->
+  <path d="M634,120 L680,120 L680,280 L696,280" fill="none" stroke="#4c6fbf" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="686" y="140" font-size="11" fill="#4c6fbf">轨迹</text>
+
+  <!-- 推理服务 -->
+  <rect x="30" y="262" width="240" height="96" rx="10" fill="#f6f0fb" stroke="#8a5cb8"/>
+  <text x="150" y="290" text-anchor="middle" font-size="14" fill="#222">vLLM 压测</text>
+  <text x="150" y="312" text-anchor="middle" font-size="11" fill="#555">并发 1 / 4 / 16 / 64 · 前缀缓存开 / 关</text>
+  <text x="150" y="332" text-anchor="middle" font-size="11" fill="#555">token 数 × TPOT 与真实时延的偏差</text>
+  <rect x="380" y="282" width="250" height="56" rx="8" fill="#f6f0fb" stroke="#8a5cb8"/>
+  <text x="505" y="306" text-anchor="middle" font-size="14" fill="#222">时延表 → Table 时钟</text>
+  <text x="505" y="326" text-anchor="middle" font-size="11" fill="#555">训练时每局随机抽一个负载</text>
+  <line x1="272" y1="310" x2="376" y2="310" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M440,282 L440,250 L200,250 L200,196" fill="none" stroke="#8a5cb8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+</svg>

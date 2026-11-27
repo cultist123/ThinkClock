@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <rect width="960" height="360" fill="#ffffff"/>
+
+  <!-- 同步 -->
+  <text x="20" y="30" font-size="14" font-weight="600" fill="#222">同步：所有局跑完 → 训练 → 换权重</text>
+  <g font-size="11" fill="#555">
+    <text x="20" y="62">局 1</text><text x="20" y="84">局 2</text><text x="20" y="106">局 3</text><text x="20" y="128">局 4</text>
+    <text x="20" y="150">训练</text>
+  </g>
+  <g fill="#4c6fbf">
+    <rect x="80" y="52" width="90" height="14" rx="3"/>
+    <rect x="80" y="74" width="140" height="14" rx="3"/>
+    <rect x="80" y="96" width="60" height="14" rx="3"/>
+    <rect x="80" y="118" width="300" height="14" rx="3"/>
+    <rect x="510" y="52" width="70" height="14" rx="3"/>
+    <rect x="510" y="74" width="120" height="14" rx="3"/>
+    <rect x="510" y="96" width="260" height="14" rx="3"/>
+    <rect x="510" y="118" width="90" height="14" rx="3"/>
+  </g>
+  <g fill="#c77a2e">
+    <rect x="380" y="140" width="120" height="14" rx="3"/>
+    <rect x="770" y="140" width="120" height="14" rx="3"/>
+  </g>
+  <rect x="140" y="50" width="240" height="62" fill="#d0473b" fill-opacity="0.08" stroke="#d0473b" stroke-dasharray="4,3"/>
+  <text x="300" y="107" text-anchor="middle" font-size="11" fill="#d0473b">等最慢的一局（长尾）</text>
+  <text x="440" y="172" text-anchor="middle" font-size="11" fill="#c77a2e">训练时不采样</text>
+
+  <!-- 异步 -->
+  <text x="20" y="215" font-size="14" font-weight="600" fill="#222">异步：worker 一直采样，凑够一轮的组就训练</text>
+  <g font-size="11" fill="#555">
+    <text x="20" y="247">组 A</text><text x="20" y="269">组 B</text><text x="20" y="291">组 C</text>
+    <text x="20" y="313">训练</text>
+  </g>
+  <g fill="#4c6fbf">
+    <rect x="80" y="237" width="100" height="14" rx="3"/><rect x="184" y="237" width="140" height="14" rx="3"/><rect x="328" y="237" width="90" height="14" rx="3"/><rect x="422" y="237" width="160" height="14" rx="3"/><rect x="586" y="237" width="110" height="14" rx="3"/><rect x="700" y="237" width="190" height="14" rx="3"/>
+    <rect x="80" y="259" width="170" height="14" rx="3"/><rect x="254" y="259" width="80" height="14" rx="3"/><rect x="338" y="259" width="200" height="14" rx="3"/><rect x="542" y="259" width="100" height="14" rx="3"/><rect x="646" y="259" width="244" height="14" rx="3"/>
+    <rect x="80" y="281" width="60" height="14" rx="3"/><rect x="144" y="281" width="130" height="14" rx="3"/><rect x="278" y="281" width="120" height="14" rx="3"/><rect x="402" y="281" width="150" height="14" rx="3"/><rect x="556" y="281" width="90" height="14" rx="3"/><rect x="650" y="281" width="240" height="14" rx="3"/>
+  </g>
+  <g fill="#c77a2e">
+    <rect x="260" y="303" width="120" height="14" rx="3"/>
+    <rect x="440" y="303" width="120" height="14" rx="3"/>
+    <rect x="620" y="303" width="120" height="14" rx="3"/>
+  </g>
+  <text x="20" y="345" font-size="11" fill="#555">训练和采样同时进行；每组记下采样时的权重版本，落后超过 1 个版本就丢掉。训练时钟由 Token / Table 时钟换算，所以并发多少不影响游戏节奏。</text>
+</svg>

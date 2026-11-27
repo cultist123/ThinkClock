@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <rect width="960" height="330" fill="#ffffff"/>
+
+  <!-- 回合刻度 -->
+  <g stroke="#bbb" stroke-dasharray="4,4">
+    <line x1="180" y1="40" x2="180" y2="270"/>
+    <line x1="340" y1="40" x2="340" y2="270"/>
+    <line x1="500" y1="40" x2="500" y2="270"/>
+    <line x1="660" y1="40" x2="660" y2="270"/>
+    <line x1="820" y1="40" x2="820" y2="270"/>
+  </g>
+  <g font-size="12" fill="#555" text-anchor="middle">
+    <text x="260" y="32">回合 t</text>
+    <text x="420" y="32">回合 t+1</text>
+    <text x="580" y="32">回合 t+2</text>
+    <text x="740" y="32">回合 t+3</text>
+  </g>
+
+  <!-- 行标签 -->
+  <g font-size="13" fill="#222">
+    <text x="20" y="82">0 档</text>
+    <text x="20" y="152">256 档</text>
+    <text x="20" y="222">1024 档</text>
+  </g>
+  <g font-size="11" fill="#888">
+    <text x="20" y="98">直接反应</text>
+    <text x="20" y="168">想一会儿</text>
+    <text x="20" y="238">想得太久</text>
+  </g>
+
+  <!-- 0 档 -->
+  <rect x="180" y="68" width="30" height="24" rx="4" fill="#4c6fbf"/>
+  <text x="218" y="85" font-size="11" fill="#333">约 0.3 s</text>
+  <circle cx="340" cy="80" r="9" fill="#3e8e5a"/>
+  <text x="340" y="84" text-anchor="middle" font-size="10" fill="#fff">U</text>
+  <text x="356" y="84" font-size="11" fill="#3e8e5a">按时执行模型的动作</text>
+
+  <!-- 256 档 -->
+  <rect x="180" y="138" width="120" height="24" rx="4" fill="#4c6fbf"/>
+  <text x="240" y="155" text-anchor="middle" font-size="11" fill="#fff">约 3 s</text>
+  <circle cx="340" cy="150" r="9" fill="#3e8e5a"/>
+  <text x="340" y="154" text-anchor="middle" font-size="10" fill="#fff">S</text>
+  <text x="356" y="154" font-size="11" fill="#3e8e5a">按时执行，动作更好</text>
+
+  <!-- 1024 档 -->
+  <rect x="180" y="208" width="420" height="24" rx="4" fill="#4c6fbf"/>
+  <text x="390" y="225" text-anchor="middle" font-size="11" fill="#fff">约 12 s（latency）</text>
+  <circle cx="340" cy="250" r="9" fill="#d0473b"/>
+  <text x="340" y="254" text-anchor="middle" font-size="10" fill="#fff">U</text>
+  <circle cx="500" cy="250" r="9" fill="#d0473b"/>
+  <text x="500" y="254" text-anchor="middle" font-size="10" fill="#fff">U</text>
+  <text x="420" y="268" text-anchor="middle" font-size="11" fill="#d0473b">错过 2 个回合 → 默认动作</text>
+  <circle cx="660" cy="220" r="9" fill="#3e8e5a"/>
+  <text x="660" y="224" text-anchor="middle" font-size="10" fill="#fff">S</text>
+  <text x="676" y="224" font-size="11" fill="#3e8e5a">才执行模型的动作（可能已经晚了）</text>
+
+  <text x="20" y="305" font-size="12" fill="#444">每回合 step_ms = 4 s · 耗时 = 时钟(生成 token 数, 调用次数, 真实耗时) · 错过 k = ⌊耗时 / step_ms⌋ 个回合</text>
+</svg>
